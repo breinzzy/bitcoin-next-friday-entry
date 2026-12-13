@@ -44,7 +44,7 @@ def main() -> None:
         raise SystemExit("entry must be exactly one line")
     # The checkable number and the dated catalyst are the entry; if a
     # future edit drops either, fail loudly instead of shipping a mood.
-    for anchor in ("$49,460", "Dec 18", "1.50%", "yen near 161"):
+    for anchor in ("$49,460", "Dec 18", "1.50%", "yen near 161", "yen-funded"):
         if anchor not in LINE:
             raise SystemExit(f"entry lost its anchor: {anchor!r}")
     os.makedirs("/output", exist_ok=True)
