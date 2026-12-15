@@ -47,9 +47,17 @@ LINE = (
 )
 
 
+EXPECTED_LEN = 149
+
+
 def main() -> None:
     if not 1 <= len(LINE) <= 160:
         raise SystemExit(f"entry must be 1-160 characters, got {len(LINE)}")
+    # The line was priced and worded at exactly this length; a silent
+    # length drift means someone edited the call, so fail instead of
+    # shipping a different line than the one that was checked live.
+    if len(LINE) != EXPECTED_LEN:
+        raise SystemExit(f"entry drifted: {len(LINE)} chars, want {EXPECTED_LEN}")
     if "\n" in LINE:
         raise SystemExit("entry must be exactly one line")
     # The checkable number and the two dated anchors are the entry; if
